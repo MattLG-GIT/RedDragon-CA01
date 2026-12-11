@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | Red Dragon</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="admin-dashboard">
+
+    <section class="admin-heading">
+
+        <h1>Checkout</h1>
+
+        <p>Enter your details to place a collection order.</p>
+
+    </section>
+
+    <section class="admin-form-panel">
+
+        <div class="validation-summary"
+             th:if="${checkoutError != null}"
+             th:text="${checkoutError}">
+        </div>
+
+        <form th:action="@{/checkout}"
+              th:object="${checkoutForm}"
+              method="post">
+
+            <div class="form-group">
+
+                <label for="customerName">Full Name</label>
+
+                <input type="text"
+                       id="customerName"
+                       th:field="*{customerName}"
+                       th:errorclass="input-error"
+                       maxlength="100"
+                       required>
+
+                <p class="field-error"
+                   th:errors="*{customerName}"></p>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="customerEmail">Email Address</label>
+
+                <input type="email"
+                       id="customerEmail"
+                       th:field="*{customerEmail}"
+                       th:errorclass="input-error"
+                       maxlength="255"
+                       required>
+
+                <p class="field-error"
+                   th:errors="*{customerEmail}"></p>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="customerPhone">Phone Number</label>
+
+                <input type="tel"
+                       id="customerPhone"
+                       th:field="*{customerPhone}"
+                       th:errorclass="input-error"
+                       maxlength="30"
+                       required>
+
+                <p class="field-error"
+                   th:errors="*{customerPhone}"></p>
+
+            </div>
+
+            <h2>Order Summary</h2>
+
+            <div class="cart-summary-row"
+                 th:each="item : ${cart.items}">
+
+                <span th:text="|${item.name} × ${item.quantity}|">
+                    Dish
+                </span>
+
+                <strong th:text="|€${#numbers.formatDecimal(
+                    item.subtotal, 1, 2)}|">
+                    €0.00
+                </strong>
+
+            </div>
+
+            <div class="cart-summary-row cart-total">
+
+                <span>Total</span>
+
+                <strong th:text="|€${#numbers.formatDecimal(
+                    cart.total, 1, 2)}|">
+                    €0.00
+                </strong>
+
+            </div>
+
+            <p>Payment is made upon collection.</p>
+
+            <div class="form-actions">
+
+                <button type="submit" class="admin-btn">
+
+                    Place Order
+
+                </button>
+
+                <a th:href="@{/cart}"
+                   class="admin-btn-secondary">
+
+                    Back to Cart
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

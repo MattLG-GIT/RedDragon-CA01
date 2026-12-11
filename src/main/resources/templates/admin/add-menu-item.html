@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add New Dish | Red Dragon</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="admin-dashboard">
+
+    <section class="admin-heading">
+
+        <h1>Add New Dish</h1>
+
+        <p>Enter the details of the new menu item.</p>
+
+    </section>
+
+    <section class="admin-form-panel">
+
+
+        <form th:action="@{/admin/menu/add}"
+              th:object="${menuItemForm}"
+              method="post">
+
+            <div class="validation-summary"
+                 th:if="${#fields.hasAnyErrors()}">
+
+                Please correct the errors below.
+            </div>
+
+            <div class="form-group">
+
+                <label for="name">Dish Name</label>
+
+                <input type="text"
+                       id="name"
+                       th:field="*{name}"
+                       th:errorclass="input-error"
+                       maxlength="100"
+                       required>
+
+                <p class="field-error"
+                   th:if="${#fields.hasErrors('name')}"
+                   th:errors="*{name}">
+
+                </p>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="description">Description</label>
+
+                <textarea id="description"
+                          th:field="*{description}"
+                          th:errorclass="input-error"
+                          maxlength="500"
+                          rows="4"
+                          required></textarea>
+
+                <p class="field-error"
+                   th:if="${#fields.hasErrors('description')}"
+                   th:errors="*{description}"></p>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="price">Price (€)</label>
+
+                <input type="number"
+                       id="price"
+                       th:field="*{price}"
+                       th:errorclass="input-error"
+                       min="0.01"
+                       max="99999999.99"
+                       step="0.01"
+                       required>
+
+                <p class="field-error"
+                   th:if="${#fields.hasErrors('price')}"
+                   th:errors="*{price}"></p>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="categoryId">Category</label>
+
+                <select id="categoryId"
+                        th:field="*{categoryId}"
+                        th:errorclass="input-error"
+                        required>
+
+                    <option value="">Select a category</option>
+
+                    <option th:each="category : ${categories}"
+                            th:value="${category.categoryId}"
+                            th:text="${category.name}">
+                    </option>
+
+                </select>
+
+                <p class="field-error"
+                   th:if="${#fields.hasErrors('categoryId')}"
+                   th:errors="*{categoryId}"></p>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="imageUrl">Image URL (Optional)</label>
+
+                <input type="text"
+                       id="imageUrl"
+                       th:field="*{imageUrl}"
+                       th:errorclass="input-error"
+                       maxlength="255"
+                       placeholder="/images/dish.jpg">
+
+                <p class="field-error"
+                   th:if="${#fields.hasErrors('imageUrl')}"
+                   th:errors="*{imageUrl}"></p>
+
+            </div>
+
+            <div class="form-checkbox">
+
+                <input type="checkbox"
+                       id="available"
+                       th:field="*{available}">
+
+                <label for="available">
+                    Available to customers
+                </label>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit" class="admin-btn">
+                    Save Dish
+                </button>
+
+                <a th:href="@{/admin/menu}"
+                   class="admin-btn-secondary">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

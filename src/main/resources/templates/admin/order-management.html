@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Order Management | Red Dragon</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="admin-dashboard">
+
+    <section class="admin-heading">
+
+        <h1>Order Management</h1>
+
+        <p>View and manage customer collection orders.</p>
+
+    </section>
+
+    <div class="form-actions">
+
+        <a th:href="@{/admin/menu}"
+           class="admin-btn">
+
+            Manage Menu
+
+        </a>
+
+    </div>
+
+    <section class="admin-stats">
+
+        <div class="stat-card">
+
+            <h3>Total Orders</h3>
+
+            <h2 th:text="${totalOrders}">0</h2>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>Pending Orders</h3>
+
+            <h2 th:text="${pendingOrders}">0</h2>
+
+        </div>
+
+    </section>
+
+    <div class="success-message"
+         th:if="${successMessage != null}"
+         th:text="${successMessage}">
+    </div>
+
+    <div class="validation-summary"
+         th:if="${errorMessage != null}"
+         th:text="${errorMessage}">
+    </div>
+
+    <section class="admin-panel"
+             th:if="${orders.isEmpty()}">
+
+        <h2>No customer orders yet.</h2>
+
+    </section>
+
+    <section class="admin-panel"
+             th:each="order : ${orders}">
+
+        <div class="admin-panel-header">
+
+            <h2 th:text="|Order #${order.orderId}|">
+                Order Number
+            </h2>
+
+            <strong th:text="${order.orderStatus}">
+                PENDING
+            </strong>
+
+        </div>
+
+        <div class="order-customer-details">
+
+            <p>
+                <strong>Customer:</strong>
+                <span th:text="${order.customerName}"></span>
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                <span th:text="${order.customerEmail}"></span>
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                <span th:text="${order.customerPhone}"></span>
+            </p>
+
+            <p>
+                <strong>Order Date (UTC):</strong>
+                <span th:text="${#temporals.format(
+                    order.orderDate, 'dd/MM/yyyy HH:mm')}">
+                </span>
+            </p>
+
+        </div>
+
+        <div class="admin-table-container">
+
+            <table class="admin-table">
+
+                <thead>
+
+                <tr>
+                    <th>Dish</th>
+                    <th>Quantity</th>
+                    <th>Unit Price</th>
+                    <th>Subtotal</th>
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <tr th:each="item : ${order.orderItems}">
+
+                    <td th:text="${item.dishName}"></td>
+
+                    <td th:text="${item.quantity}"></td>
+
+                    <td th:text="|€${#numbers.formatDecimal(
+                        item.unitPrice, 1, 2)}|"></td>
+
+                    <td th:text="|€${#numbers.formatDecimal(
+                        item.subtotal, 1, 2)}|"></td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="cart-summary-row cart-total">
+
+            <span>Order Total</span>
+
+            <strong th:text="|€${#numbers.formatDecimal(
+                order.totalAmount, 1, 2)}|">
+                €0.00
+            </strong>
+
+        </div>
+
+        <form th:action="@{/admin/orders/status/{id}
+              (id=${order.orderId})}"
+              method="post"
+              class="order-status-form">
+
+            <label>
+                Order Status
+
+                <select name="status" required>
+
+                    <option th:each="status : ${statuses}"
+                            th:value="${status}"
+                            th:text="${status}"
+                            th:selected="${status == order.orderStatus}">
+                    </option>
+
+                </select>
+
+            </label>
+
+            <button type="submit" class="admin-btn">
+
+                Update Status
+
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

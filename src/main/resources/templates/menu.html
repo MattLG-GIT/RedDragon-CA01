@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Our Menu | Red Dragon</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+
+    <section class="page-banner">
+        <h1>Our Menu</h1>
+        <p>Explore our delicious Chinese dishes.</p>
+    </section>
+
+    <!-- Shopping cart summary and feedback -->
+
+    <section class="menu-feedback">
+
+        <div class="cart-summary">
+
+            <span>Shopping Cart:</span>
+
+            <strong th:text="${session.shoppingCart != null
+            ? session.shoppingCart.totalQuantity : 0}">
+                0
+            </strong>
+
+            <span>items</span>
+
+            <a th:href="@{/cart}"
+               class="view-cart-btn">
+
+                View Cart
+
+            </a>
+        </div>
+
+        <div class="success-message"
+             th:if="${cartSuccess != null}"
+             th:text="${cartSuccess}">
+        </div>
+
+        <div class="validation-summary"
+             th:if="${cartError != null}"
+             th:text="${cartError}">
+        </div>
+
+    </section>
+
+    <!-- Display a message if the menu is empty -->
+
+    <section class="featured"
+             th:if="${menuCategories.isEmpty()}">
+
+        <h2>Our menu is currently unavailable.</h2>
+
+        <p>Please check back later.</p>
+
+    </section>
+
+    <!-- Loop through each category -->
+
+    <section class="featured"
+             th:each="category : ${menuCategories}">
+
+        <h2 th:text="${category.key}">
+            Category Name
+        </h2>
+
+        <div class="food-container">
+
+            <!-- Loop through dishes in this category -->
+
+            <div class="food-card"
+                 th:each="item : ${category.value}">
+
+                <h3 th:text="${item.name}">
+                    Dish Name
+                </h3>
+
+                <p th:text="${item.description}">
+                    Dish Description
+                </p>
+
+                <h4 th:text="|${#numbers.formatDecimal(
+                    item.price, 1, 2)}|">
+                    €0.00
+                </h4>
+
+                <!-- Add to Cart Form -->
+
+                <form th:action="@{/cart/add}"
+                      method="post"
+                      class="add-to-cart-form">
+
+                    <input type="hidden"
+                           name="menuItemId"
+                           th:value="${item.menuItemId}">
+
+                    <input type="number"
+                           name="quantity"
+                           value="1"
+                           min="1"
+                           max="20"
+                           aria-label="Quantity"
+                           required>
+
+                    <button type="submit"
+                            class="add-to-cart-btn">
+                        Add to Cart
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

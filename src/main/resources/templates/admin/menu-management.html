@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Menu Management | Red Dragon</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="admin-dashboard">
+
+    <section class="admin-heading">
+
+        <h1>Administrator Dashboard</h1>
+
+        <p>Manage the Red Dragon restaurant menu.</p>
+
+    </section>
+
+    <div class="success-message"
+         th:if="${successMessage != null}"
+         th:text="${successMessage}">
+    </div>
+
+    <!-- Dashboard statistics -->
+
+    <section class="admin-stats">
+
+        <div class="stat-card">
+            <h3>Total Dishes</h3>
+            <p th:text="${totalItems}">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Available Dishes</h3>
+            <p th:text="${availableItems}">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Unavailable Dishes</h3>
+            <p th:text="${totalItems - availableItems}">0</p>
+        </div>
+
+    </section>
+
+    <!-- Menu management table -->
+
+    <section class="admin-panel">
+
+        <div class="admin-panel-header">
+
+            <h2>Manage Menu Items</h2>
+
+            <a th:href="@{/admin/menu/add}"
+               class="admin-btn">
+                + Add New Dish
+            </a>
+
+            <a th:href="@{/admin/orders}" class="admin-btn">
+                Manage Orders
+            </a>
+
+        </div>
+
+        <div class="admin-table-container">
+
+            <table class="admin-table">
+
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Dish Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Availability</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="item : ${menuItems}">
+
+                    <td th:text="${item.menuItemId}"></td>
+
+                    <td th:text="${item.name}"></td>
+
+                    <td th:text="${item.category.name}"></td>
+
+                    <td th:text="|${#numbers.formatDecimal(
+                        item.price, 1, 2)}|"></td>
+
+                    <td>
+
+                        <span class="status-available"
+                              th:if="${item.available}">
+                            Available
+                        </span>
+
+                        <span class="status-unavailable"
+                              th:unless="${item.available}">
+                            Unavailable
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <div class="admin-actions">
+
+                            <a th:href="@{/admin/menu/edit/{id}
+                                   (id=${item.menuItemId})}"
+                               class="edit-btn">
+                                Edit
+                            </a>
+
+                            <form th:action="@{/admin/menu/delete/{id}
+                                   (id=${item.menuItemId})}"
+                                  method="post"
+                                  onsubmit="return confirm(
+                                    'Are you sure you want to delete this dish?');">
+
+                                <button type="submit" class="delete-btn">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                <tr th:if="${menuItems.isEmpty()}">
+                    <td colspan="5">
+                        No menu items found.
+                    </td>
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

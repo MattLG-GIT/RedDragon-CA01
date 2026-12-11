@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Cart | Red Dragon</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+
+    <section class="page-banner">
+
+        <h1>Your Shopping Cart</h1>
+
+        <p>Review your selected dishes before placing your order.</p>
+
+    </section>
+
+    <section class="cart-page">
+
+        <!-- Feedback messages -->
+
+        <div class="success-message"
+             th:if="${cartSuccess != null}"
+             th:text="${cartSuccess}">
+        </div>
+
+        <div class="validation-summary"
+             th:if="${cartError != null}"
+             th:text="${cartError}">
+        </div>
+
+        <!-- Empty shopping cart -->
+
+        <div class="empty-cart"
+             th:if="${cart.empty}">
+
+            <h2>Your shopping cart is empty.</h2>
+
+            <p>Explore our menu and add your favourite dishes.</p>
+
+            <a th:href="@{/menu}"
+               class="cart-btn">
+
+                Browse Menu
+
+            </a>
+
+        </div>
+
+        <!-- Shopping cart containing dishes -->
+
+        <div th:unless="${cart.empty}">
+
+            <div class="cart-table-container">
+
+                <table class="cart-table">
+
+                    <thead>
+
+                    <tr>
+                        <th>Dish</th>
+                        <th>Unit Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th>Action</th>
+                    </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="item : ${cart.items}">
+
+                        <td th:text="${item.name}">
+                            Dish Name
+                        </td>
+
+                        <td th:text="|€${#numbers.formatDecimal(
+                            item.price, 1, 2)}|">
+                            €0.00
+                        </td>
+
+                        <td>
+
+                            <form th:action="@{/cart/update}"
+                                  method="post"
+                                  class="cart-quantity-form">
+
+                                <input type="hidden"
+                                       name="menuItemId"
+                                       th:value="${item.menuItemId}">
+
+                                <input type="number"
+                                       name="quantity"
+                                       th:value="${item.quantity}"
+                                       min="1"
+                                       max="20"
+                                       aria-label="Quantity"
+                                       required>
+
+                                <button type="submit"
+                                        class="cart-update-btn">
+
+                                    Update
+
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                        <td th:text="|€${#numbers.formatDecimal(
+                            item.subtotal, 1, 2)}|">
+                            €0.00
+                        </td>
+
+                        <td>
+
+                            <form th:action="@{/cart/remove}"
+                                  method="post">
+
+                                <input type="hidden"
+                                       name="menuItemId"
+                                       th:value="${item.menuItemId}">
+
+                                <button type="submit"
+                                        class="cart-remove-btn">
+
+                                    Remove
+
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Order summary -->
+
+            <div class="cart-order-summary">
+
+                <h2>Order Summary</h2>
+
+                <div class="cart-summary-row">
+
+                    <span>Total Items</span>
+
+                    <strong th:text="${cart.totalQuantity}">
+                        0
+                    </strong>
+
+                </div>
+
+                <div class="cart-summary-row cart-total">
+
+                    <span>Total</span>
+
+                    <strong th:text="|€${#numbers.formatDecimal(
+                        cart.total, 1, 2)}|">
+                        €0.00
+                    </strong>
+
+                </div>
+
+                <div class="cart-actions">
+
+                    <a th:href="@{/checkout}"
+                       class="cart-btn">
+
+                        Proceed to Checkout
+
+                    </a>
+
+                    <form th:action="@{/cart/clear}"
+                          method="post"
+                          onsubmit="return confirm(
+                          'Are you sure you want to clear your cart?');">
+
+                        <button type="submit"
+                                class="cart-remove-btn">
+
+                            Clear Cart
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

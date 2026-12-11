@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Register | Red Dragon</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="admin-dashboard">
+
+    <section class="admin-heading">
+        <h1>Create an Account</h1>
+        <p>Register to place orders with Red Dragon.</p>
+    </section>
+
+    <section class="admin-form-panel auth-panel">
+
+        <div class="validation-summary"
+             th:if="${registrationError != null}"
+             th:text="${registrationError}">
+        </div>
+
+        <form th:action="@{/register}"
+              th:object="${registrationForm}"
+              method="post">
+
+            <div class="form-group">
+
+                <label for="fullName">Full Name</label>
+
+                <input type="text"
+                       id="fullName"
+                       th:field="*{fullName}"
+                       maxlength="100"
+                       required>
+
+                <p class="field-error"
+                   th:errors="*{fullName}"></p>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="email">Email Address</label>
+
+                <input type="email"
+                       id="email"
+                       th:field="*{email}"
+                       maxlength="255"
+                       required>
+
+                <p class="field-error"
+                   th:errors="*{email}"></p>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="password">Password</label>
+
+                <input type="password"
+                       id="password"
+                       name="password"
+                       minlength="8"
+                       maxlength="72"
+                       autocomplete="new-password"
+                       required>
+
+                <p class="field-error"
+                   th:errors="*{password}"></p>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="confirmPassword">
+                    Confirm Password
+                </label>
+
+                <input type="password"
+                       id="confirmPassword"
+                       name="confirmPassword"
+                       autocomplete="new-password"
+                       required>
+
+                <p class="field-error"
+                   th:errors="*{confirmPassword}"></p>
+
+            </div>
+
+            <button type="submit" class="admin-btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="auth-link">
+            Already have an account?
+            <a th:href="@{/login}">Log in</a>
+        </p>
+
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Red Dragon</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="admin-dashboard">
+
+    <section class="admin-heading">
+        <h1>Welcome Back</h1>
+        <p>Log in to your Red Dragon account.</p>
+    </section>
+
+    <section class="admin-form-panel auth-panel">
+
+        <div class="validation-summary"
+             th:if="${param.error != null}">
+
+            Invalid email or password.
+
+        </div>
+
+        <div class="success-message"
+             th:if="${param.logout != null}">
+
+            You have been logged out successfully.
+
+        </div>
+
+        <div class="success-message"
+             th:if="${registrationSuccess != null}"
+             th:text="${registrationSuccess}">
+        </div>
+
+        <form th:action="@{/login}" method="post">
+
+            <div class="form-group">
+
+                <label for="email">Email Address</label>
+
+                <input type="email"
+                       id="email"
+                       name="email"
+                       autocomplete="username"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="password">Password</label>
+
+                <input type="password"
+                       id="password"
+                       name="password"
+                       autocomplete="current-password"
+                       required>
+
+            </div>
+
+            <button type="submit" class="admin-btn">
+                Log In
+            </button>
+
+        </form>
+
+        <p class="auth-link">
+            Don't have an account?
+            <a th:href="@{/register}">Register here</a>
+        </p>
+
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

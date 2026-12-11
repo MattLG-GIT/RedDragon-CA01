@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
@@ -10,10 +10,7 @@
 </head>
 <body>
 
-<header>
-    <h1>Red Dragon</h1>
-    <p>Authentic Chinese Takeaway</p>
-</header>
+<div th:replace="~{fragments/header :: header}"></div>
 
 <nav>
     <a href="/">Home</a>
@@ -24,30 +21,66 @@
 
 <main>
     <section class="hero">
-        <h2>Welcome to Red Dragon</h2>
-        <p>Delicious Chinese food, freshly prepared for you.</p>
-        <a href="#menu" class="btn">Explore Our Menu</a>
+        <div>
+            <h1>Welcome to Red Dragon</h1>
+
+            <p>Delicious & Authentic Chinese food, freshly prepared for you.</p>
+
+            <a th:href="@{/menu}" class="btn">Order Now!</a>
+        </div>
+
     </section>
 
-    <section id="menu">
-        <h2>Our Menu</h2>
-        <p>Discover our selection of Chinese dishes.</p>
+    <section id="menu" class="featured">
+        <h2>Our most popular</h2>
+        <p>Discover our best selection of Chinese dishes.</p>
+
+        <div class="food-container">
+
+            <div class="food-card">
+                <img src="/images/Peking Duck.jpg"
+                     alt="Pecking Duck">
+
+                <h3>Peking Duck</h3>
+                <p>Crispy roasted duck served with pancakes, hoisin sauce, and fresh vegetables.</p>
+                <h4>€25.00</h4>
+
+
+            </div>
+
+            <div class="food-card">
+                <img src="/images/Kung Pao Chicken.jpg"
+                     alt="our Chef">
+
+                <h3>Kung pao Chicken</h3>
+                <p>Spicy stir-fried chicken with peanuts, vegetables, and chili peppers.</p>
+                <h4>€18.00</h4>
+
+            </div>
+
+            <div class="food-card">
+                <img src="/images/Dim Sum.jpg"
+                     alt="our Chef">
+
+                <h3>Dim Sum</h3>
+                <p>A variety of bite-sized dumplings and buns filled with savory ingredients.</p>
+                <h4>€8.50</h4>
+            </div>
+
+        </div>
+
     </section>
 
-    <section id="about">
+    <section id="about" class="about">
         <h2>About Us</h2>
-        <p>Bringing authentic Chinese flavours to your table.</p>
+        <p>Red Dragon has been serving authentic cuisine. Our recipes come from various regions in China prepared by local Chinese chefs.</p>
+        <p>We Prepare all our dishes using locally sourced ingredients. We pride ourselves on using high quality ingredients, warm welcoming atmosphere and a taste of China for everyone.</p>
     </section>
 
-    <section id="contact">
-        <h2>Contact Us</h2>
-        <p>Get in touch with Red Dragon.</p>
-    </section>
+
 </main>
 
-<footer>
-    <p>&copy; 2026 Red Dragon Chinese Takeaway</p>
-</footer>
+<div th:replace="~{fragments/footer :: footer}"></div>
 
 </body>
 </html>
